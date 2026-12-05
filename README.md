@@ -11,7 +11,7 @@
 ## Setup
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/SanjithSK/job_portal.git
 cd job_portal
 python -m venv env
 source env/bin/activate
