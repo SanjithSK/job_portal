@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Django Job Portal API",
+    "description": "Mini Job Portal API collection (Create Job, List Jobs, Apply for Job, Job Summary).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Job Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Backend Developer\",\n  \"description\": \"Build and maintain Django REST APIs.\",\n  \"location\": \"Remote\",\n  \"posted_by\": \"HR Team\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/jobs/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jobs",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List All Jobs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/jobs/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jobs",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Apply for a Job",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"resume_link\": \"https://example.com/resume.pdf\",\n  \"applied_job\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/apply/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "apply",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Job Summary (Most Applied)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/jobs/summary/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jobs",
+            "summary",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
